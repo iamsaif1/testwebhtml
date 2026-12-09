@@ -29,11 +29,11 @@ jobs:
         runs-on: self-hosted
         name: Deploy to AWS EC2
         steps:
-            - name: Checkout Repository
-              uses: actions/checkout@v5
+            #- name: Checkout Repository
+              #uses: actions/checkout@v5
               
-            - name: Copy txt file to EC2
-              run: sudo cp test.txt /home/ubuntu/files/test.txt
+            #- name: Copy txt file to EC2
+              #run: sudo cp test.txt /home/ubuntu/files/test.txt
 
             - name: Pull Docker Image
               run: docker pull ${{ secrets.DOCKER_USERNAME }}/test:latest
