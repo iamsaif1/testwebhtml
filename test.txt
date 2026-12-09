@@ -1,0 +1,1 @@
+This is test file to be deployed To EC2 server via docker container and GitHub Actions.
