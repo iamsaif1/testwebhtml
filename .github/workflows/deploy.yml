@@ -33,7 +33,7 @@ jobs:
               uses: actions/checkout@v5
               
             - name: Copy txt file to EC2
-              run: cp test.txt /home/ubuntu/files/test.txt
+              run: sudo cp test.txt /home/ubuntu/files/test.txt
 
             - name: Pull Docker Image
               run: docker pull ${{ secrets.DOCKER_USERNAME }}/test:latest
