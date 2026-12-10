@@ -1,0 +1,41 @@
+name: To Pull Image from DockerHub and deploy to EC2 Instance.
+on:
+    push:
+        branches:
+            - pulltest
+        paths:
+            - 'pulltest/**'
+            - '.github/workflows/pull.yml'
+jobs:
+    build:
+        name: Pulling from DockerHub
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repo
+              uses: actions/checkout@v4
+
+            - name: Login To DockerHub
+              uses: docker/login-action@v3
+              with:
+                username: ${{ secrets.DOCKER_USERNAME }}
+                password: ${{ secrets.DOCKER_PASSWORD }}
+            
+            - name: Build Docker Image
+              run: docker build -t saif007alam/testwebpage-restore ./pulltest
+
+            - name: Push Docker Image
+              run: docker push saif007alam/testwebpage-restore
+
+    deploy:
+        needs: build
+        runs-on: [saif-ubuntu, saif ]
+        name: Deploy to EC2 Ubuntu
+        steps:
+            - name: Pull Docker Image
+              run: docker pull saif007alam/testwebpage-restore
+
+            - name: Delete Existing Container
+              run: docker rm -f restore-container || true
+
+            - name: Run Docker Container
+              run: docker run -d -p 80:80 --name restore-container saif007alam/testwebpage-restore
