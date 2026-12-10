@@ -1,0 +1,6 @@
+#FROM nginx:latest
+FROM saif007alam/test-file:latest
+COPY hello.txt /home/ubuntu/hello.txt
+RUN mkdir -p /app/text-files/
+COPY hello.txt /app/text-files/hello.txt
+EXPOSE 80

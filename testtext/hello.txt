@@ -1,0 +1,4 @@
+Hi
+Saif
+Welcome to the file.
+This File is deployed to both EC2 server and Docker Container
