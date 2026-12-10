@@ -28,7 +28,7 @@ jobs:
 
     deploy:
         needs: build
-        runs-on: [saif-ubuntu, saif ]
+        runs-on: [self-hosted, saif-ubuntu, saif ]
         name: Deploy to EC2 Ubuntu
         steps:
             - name: Pull Docker Image
